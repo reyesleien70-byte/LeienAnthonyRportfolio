@@ -183,8 +183,8 @@ home: {
       type: "text",
       id: "who",
       eyebrow: "Who I help",
-      heading: "Ecommerce brands that wants to increase sales, retention & margin.",
-      lede: "I build email marketing automation strategy with only one goal increased sales, retention & margin.",
+      heading: "E-commerce brands that wants to increase sales, retention & margin.",
+      lede: "Imagine your brand gaining 5 times of what they pay for one email marketing specialist. I handle end to end process from Flows/Campaigns to email designs/copywriting.",
 
       /* the two buttons on the first screen. Change a label OR where it goes. */
       buttons: [
@@ -199,17 +199,16 @@ home: {
       ],
 
       bullets: [
-        "Teams and solo founders losing sales to abandoned carts, one-time buyers, and dead lists.",
-        "Brands with existing flows but aren't optimized for maximal margin potential.",
-        "Brands that wants their email automation to be maximized for sales, retention & margin.",
-        "Available for long-term retainers, short-term sprints, or fixed-scope projects."
+        "I manage full email marketing process to increases sales, retention and margin so you can focus on strategies to make the brand grow.",
+        "I redesign systems for brands that doesn't have an optimized flows/campaigns for their actual specific situation.",
+        "I help brands losing sales to unoptimized pre-purchase and post-purchase flows."
       ]
     },
 
     {
       type: "builds",
       id: "builds",
-      eyebrow: "Selected builds",
+      eyebrow: "See samples of my work",
       heading: "Open a build and see how I work.",
 
       /* WHICH case studies show here, in this order. Each line is the "slug" of a case
@@ -232,7 +231,7 @@ home: {
     {
       type: "text",
       id: "walkthrough",
-      eyebrow: "Build walkthrough",
+      eyebrow: "See a walkthrough",
       heading: "Watch me walk through a full build.",
       lede: "Segmented Checkout Recovery flow in Klaviyo: who gets which message, and where the discount goes.",
       video: "https://www.youtube-nocookie.com/embed/QpVXSGKls2w?rel=0",
@@ -246,13 +245,37 @@ home: {
       type: "text",
       id: "automate",
       eyebrow: "What specialize in",
-      heading: "Sophisticated Klaviyo flows/campaigns & email designs that leverages visual hierarchy",
-      bullets: [
-        "Abandonment recovery: Browse, cart and checkout flows routed by who the shopper is and why they stopped, so each message removes one reason not to buy.",
-        "Margin control: Discounts sent only where they can cause the order, proven with a no-discount holdout judged on placed orders.",
-        "Retention flows: Post-purchase, reorder reminders, VIP and win-back timed to the brand's buying cycle, so repeat orders come mostly without discount codes.",
-        "Lifecycle logic: One lifecycle stage per customer, so flows hand off profiles to higher intent flows and any order stops every \"please buy\" email. Sunset flows protect deliverability.",
-        "Custom builds: Figma email designs with visual hierarchy built for conversion, HTML and CSS, and n8n + Shopify webhooks for checks Klaviyo can't do alone."
+      heading: "Managing full email marketing process end to end",
+      subheading: "- Building sophisticated flow & campaign systems and creating email design made for conversion paired with a copywrite made to persuade.",
+      lede: "*That means you pay only one person instead of paying a team which increases your net profit.* **Extra money gained can be used to grow the business.**",
+
+      /* the small cards, two side by side. Each one: title, text, result.
+         "result" is the line at the bottom of the card. Leave it out for no line. */
+      cards: [
+        { title: "Abandonment recovery",
+          text: "Browse, cart and checkout flows routed by who the shopper is and why they stopped, so each message is personalized so it gives them a reason to continue buying.",
+          result: "Which increases your revenue" },
+        { title: "Margin control",
+          text: "Discounts sent only if they cause the order. Proven with a no-discount group.",
+          result: "Same performance? no discount. That means increased net profit." },
+        { title: "Retention flows",
+          text: [
+            "Post-purchase, reorder reminders, VIP and win-back timed to the brand's buying cycle and made for the customers buying history.",
+            "**So we maximize sales and margin at the same time.**"
+          ],
+          result: "That means increased revenue and net profit." },
+        { title: "Lifecycle logic",
+          text: "One lifecycle stage per customer, so flows hand off profiles to higher intent flows which increases our conversion rate by personalizing each message to where they're at AND any order stops every **sale email**, sunset flows both of it to protect deliverability so we always land in inbox.",
+          result: "Which increases conversion rate even more." },
+        { title: "Email Designs",
+          text: "Figma, HTML and CSS email designs made to look like your brand and built to make conversion.",
+          result: "This means customers recognizes your brand and will know immediately where to click." },
+        { title: "Copywrites",
+          text: "Copywrite made from your product/services data that is specifically made to persuade your customer so they continue reading and eventually buy your product.",
+          result: "This means increased click rate that leads to sale." },
+        { title: "Custom builds",
+          text: "Klaviyo + n8n builds so when Klaviyo doesn't have the trigger or filter I'll use n8n to make it.",
+          result: "That means you have a unique part of your system that competitors doesn't have. Which means you have more leverage" }
       ]
     },
 
@@ -260,9 +283,9 @@ home: {
     {
       type: "cta",
       id: "offer",
-      heading: "Want to know what opportunities your flows are leaving on the table?",
-      text: "Send me your store and I'll give you a free audit. I'll review your current workflows: what's missing, what could be improved, and where the money is leaking.",
-      button: "Get my free audit"
+      heading: "Are you someone who wants to know what opportunities you can make with optimized email marketing?",
+      text: "Send me your store, I'll give it a free audit and a list on what's missing and what can be improved for more sales, retention and margin.",
+      button: "Get free audit and know what my store is missing."
     },
 
     {
@@ -309,9 +332,9 @@ home: {
     {
       type: "cta",
       id: "cta",
-      heading: "Send me your store and get a free audit.",
+      heading: "Optimize your email system now",
       text: "I reply in under 24 hours, on working days.",
-      button: "Get my free audit"
+      button: "Get my free audit now."
     }
 
   ]

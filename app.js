@@ -993,6 +993,7 @@ function homeBlock(b, isFirst){
 
   if (b.eyebrow) s.appendChild(make("p", "eyebrow", b.eyebrow));
   if (b.heading) s.appendChild(splitWords(make(isFirst ? "h1" : "h2", null, b.heading)));
+  if (b.subheading) s.appendChild(splitWords(make("p", "subheading", b.subheading), 14));   /* a smaller heading under the main one */
   if (b.lede)    s.appendChild(splitWords(make("p", "lede", b.lede), 14));
 
   const media = mediaFor(b);
@@ -1082,6 +1083,27 @@ function homeBlock(b, isFirst){
       const li = document.createElement("li");
       li.appendChild(make("span", "dot"));
       li.appendChild(make("span", null, line));
+      ul.appendChild(li);
+    });
+    s.appendChild(ul);
+  }
+
+  /* small cards, two side by side (one per row on a phone): a title, a text, AND an optional result line */
+  const cards = (b.cards || []).filter(x => x && x.title);
+  if (cards.length){
+    s.classList.add("block--cards");
+    /* the heading, the smaller heading AND the lede share one quote bar */
+    const quote = make("div", "cards-quote");
+    s.querySelectorAll(":scope > h2, :scope > .subheading, :scope > .lede").forEach(el => quote.appendChild(el));
+    const eyebrow = s.querySelector(":scope > .eyebrow");
+    eyebrow ? eyebrow.after(quote) : s.prepend(quote);
+    const ul = make("ul", "service-cards stagger");
+    cards.forEach(x => {
+      const li = make("li", "service-card");
+      li.appendChild(make("h3", null, x.title));
+      /* text may be one paragraph OR a list of paragraphs */
+      [].concat(x.text || []).forEach(t => li.appendChild(make("p", "service-card__text", t)));
+      if (x.result) li.appendChild(make("p", "service-card__result", x.result));
       ul.appendChild(li);
     });
     s.appendChild(ul);
