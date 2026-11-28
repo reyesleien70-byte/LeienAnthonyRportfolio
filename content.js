@@ -184,7 +184,7 @@ home: {
       id: "who",
       eyebrow: "Who I help",
       heading: "E-commerce brands that wants to increase sales, retention & margin.",
-      lede: "Imagine your brand gaining 5 times of what they pay for one email marketing specialist. I handle end to end process from Flows/Campaigns to email designs/copywriting.",
+      lede: "Imagine your brand gaining more than 5x of what they pay one email marketing specialist. I handle end to end process from Flows/Campaigns to email designs/copywriting.",
 
       /* the two buttons on the first screen. Change a label OR where it goes. */
       buttons: [
@@ -348,7 +348,7 @@ home: {
    Add a seventh by copying a whole { … } block.
 
    Every entry:
-     type    flow | campaign | email-design. Decides which tab it appears under.
+     type    flow | campaign | email-design | copywrite. Decides which tab it appears under.
      date    YYYY-MM-DD. Shown as "Month YYYY" AND used to sort. "" hides it.
      slug    a short name, e.g. "welcome-flow". Also works as a link: case-studies.html#case-welcome-flow
      url     OPTIONAL. A link to a page of its own. The card opens that instead of a panel.
@@ -6921,6 +6921,56 @@ The spend tiers work the same way. A shopper at $85 sees "$15 off $100+" and thi
 
 SO we get more orders at a bigger order value, AND we give away less margin to get them.`
         }
+      ]
+    },
+
+    {
+      tag: "Copywrite",
+      title: "The Offcut Tee new launch campaign",
+      slug: "offcut-tee-new-launch-campaign",
+      type: "copywrite",
+      date: "2026-11-28",                 // YYYY-MM-DD. The day this case was first added. Correct it IF the copy was written on another day.
+      blurb: "A new launch email copy that turns curiosity into clicks and sells The Offcut Tee with the AIDA framework",
+      photo: "",
+      thumbnailAlt: "",
+      meta: "Copywrite · New launch campaign email · The Offcut Tee",
+      video: "",
+      poster: "",
+      photos: [],
+      story: [
+        { heading: "Subject", text: "Here's the cloth that's gonna save you money and give you that signature look!" },
+        { heading: "Preview", text: "How does a cloth gonna do that? Let's look into what this cloth has to offer." },
+        { heading: "Content", text: "Good day Anna," },
+        { text: "The Offcut Tee. Built to last, made from the toughest wool and sewn to last decades!" },
+        { text: "See the product + free return within 7 days: [See the product + free return]" },
+        { text: "How does The Offcut tee saves you money? Well here's the answer." },
+        { text: "Offcut tee is made from the toughest wool and sewn to last decades, as in decades. They sew it multiple times using a heavy-duty polyester thread, its in the name." },
+        { text: "How does it gives you a signature look? Oh you wouldn't believe it." },
+        { text: "The Offcut Tee is made from scraps. Yes scraps, but scraps of the toughest wool. The Corespun Merino wool. It gives the unique look because its all patches of that wool." },
+        { text: "Last thing about it. It doesn't change shape no matter how many washes. The Corespun Merino wool is one of the most elastic wool, which is why every time you wear it, it will not be stretched out. Its already very stretchable!" },
+        { text: "Buy it here: [Buy it now, save money now + free return]" },
+        { text: "Okay but who is it for?" },
+        { text: "Its for people who loves showing their scars. Tough, hand-pieced and impossible to duplicate. Its built to sustain damage, stand time and to never be copied. Its one of one built to last a lifetime." },
+        { text: "Buy it with free return here: [Buy it without risk]" },
+        { text: "Here's some similar products." },
+        { text: "[Product 1]" },
+        { text: "[Product 2]" },
+        { text: "[Product 3]" },
+        { text: "Free returns within 7 days after this email is sent." },
+        { text: "[Buy it without any risk]" },
+        { text: "Best," },
+        { text: "Lorelei V." },
+        { text: "[Unsubscribe]" },
+        { text: "[Manage preferences]" },
+        { text: "[Our Website]" },
+        { heading: "How does this copy work?", text: "It catches attention using intriguing subject and preview lines that taps into a viewers curiosity. It puts a question in their mind \"How does a t shirt do that?\" the only way to find out is to open." },
+        { text: "It starts with benefits as soon as its opened + a link to the item which makes customers have a choice to see the product in the buying section which then will lead them to a place made to sell them the item." },
+        { text: "This filters out people who are so curious they want to find out themselves or people who doesn't read much so they still get all benefits and can see the link asap." },
+        { text: "Next line gives all the main benefits and how does the benefit happen. It starts with a question so it plants to the mind of the reader they need to find out the answer which then will increase their interest for the item and will keep them scrolling and reading + a CTA so people who are convinced and can easily click so they don't have time to think twice." },
+        { text: "After it \"Who is it for\" taps into their desire to buy it. It makes them picture themselves as someone who's strong and not afraid to show their scars, it makes them feel unique and they can only actually feel it real time if they buy the Tee. + Another CTA so customers who are convinced can easily click and will not have time to think twice." },
+        { text: "Next is if they're not convinced we show them similar products so they will still have a choice to look at another similar product that they might like, if they read this far they're interested something is just stopping them it could be that they're looking for simialr product but not this one. This block fixes that." },
+        { text: "Last block, this block emphasizes the free return + deadline of free return since if they reach this far they're really interested something is just stopping them, showing them free return takes away the risk of buying the wrong product + showing deadline gets them to act asap since this is the most intent shown in the copy so we will take advantage of that. Letting them go will almost always lead in them forgetting to buy it." },
+        { text: "This copy uses the AIDA framework in selling, a proven formula for selling using words." }
       ]
     }
 

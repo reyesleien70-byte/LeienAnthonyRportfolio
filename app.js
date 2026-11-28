@@ -1148,13 +1148,13 @@ function toolIcon(icon){
 
 /* ------------------------------------------------------------
    CASE STUDIES — cards, filter tabs, a sort control.
-   Each case in content.js has a type (flow | campaign | email-design)
+   Each case in content.js has a type (flow | campaign | email-design | copywrite)
    AND a date. The tabs AND the sort are built from those.
    A tab with no case in it is not shown. It comes back by itself
    the day a case of that type is published.
    ------------------------------------------------------------ */
-const TAB_KEYS  = ["all", "flows", "campaigns", "email-designs"];
-const TAB_TYPE  = { "all": null, "flows": "flow", "campaigns": "campaign", "email-designs": "email-design" };
+const TAB_KEYS  = ["all", "flows", "campaigns", "email-designs", "copywrites"];
+const TAB_TYPE  = { "all": null, "flows": "flow", "campaigns": "campaign", "email-designs": "email-design", "copywrites": "copywrite" };
 const SORT_KEYS = ["featured", "az", "za", "latest", "oldest"];
 const SORT_FIRST = "featured";                // how the page opens, AND what a missing OR broken link falls back to
 const MONTHS    = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -1163,10 +1163,10 @@ const MONTHS    = ["January", "February", "March", "April", "May", "June", "July
 const FILTER_LABELS = Object.assign({
   tabs: "Case study type",
   sort: "Sort",
-  "all": "All", "flows": "Flows", "campaigns": "Campaigns", "email-designs": "Email designs",
+  "all": "All", "flows": "Flows", "campaigns": "Campaigns", "email-designs": "Email designs", "copywrites": "Copywrites",
   featured: "Featured", az: "A–Z", za: "Z–A", latest: "Latest to oldest", oldest: "Oldest to latest",
   featuredStatus: "featured first",
-  "flow": "Flow", "campaign": "Campaign", "email-design": "Email design",
+  "flow": "Flow", "campaign": "Campaign", "email-design": "Email design", "copywrite": "Copywrite",
   none: "No case studies yet."
 }, (CONTENT.cases && CONTENT.cases.filters) || {});
 
@@ -1266,7 +1266,7 @@ function renderCases(){
 /* ------------------------------------------------------------
    The tabs AND the sort. Everything is visible at once,
    nothing is hidden in a menu. The state lives in the address:
-     ?type=all|flows|campaigns|email-designs&sort=featured|az|za|latest|oldest
+     ?type=all|flows|campaigns|email-designs|copywrites&sort=featured|az|za|latest|oldest
    A missing OR broken value falls back to All, Featured.
    ------------------------------------------------------------ */
 function initCaseFilter(entries, list, head){
