@@ -506,8 +506,14 @@ function videoNode(src, poster, title){
   v.controls = true;
   v.preload = "none";
   v.playsInline = true;
-  v.src = src;
-  v.poster = poster || PLACEHOLDER.poster;
+  if (poster){
+    v.src = src;
+    v.poster = poster;
+  } else {
+    /* no poster -> the video's own first moment stands in, loaded lightly */
+    v.preload = "metadata";
+    v.src = src + (src.includes("#") ? "" : "#t=0.1");
+  }
   return v;
 }
 
@@ -570,6 +576,7 @@ function copyText(text){
 function renderPage(){
   renderNav();
   renderHome();
+  renderAbout();
   renderCases();
   renderSop();
   renderCerts();
@@ -577,9 +584,30 @@ function renderPage(){
 }
 
 function renderNav(){
-  [["home", "Home"], ["cases", "Case studies"], ["sop", "SOP"], ["certs", "Certifications"], ["contact", "Contact me"]].forEach(([key, fallback]) => {
+  [["home", "Home"], ["cases", "Case studies"], ["sop", "SOP"], ["certs", "Certifications"], ["about", "About me"], ["contact", "Contact me"]].forEach(([key, fallback]) => {
     const a = document.querySelector('[data-nav="' + key + '"]');
     if (a) a.textContent = (CONTENT.nav && CONTENT.nav[key]) || fallback;
+  });
+}
+
+/* ------------------------------------------------------------
+   ABOUT ME: sections drawn the same way as the home page.
+   { use: "automate" } borrows the home section with that id,
+   SO "What I specialize in" is written once AND shows on both pages.
+   ------------------------------------------------------------ */
+function renderAbout(){
+  const stream = document.getElementById("about-blocks");
+  if (!stream) return;                    // NOT the about page -> do nothing
+
+  const c = CONTENT.about || {};
+  setTab(c.tabTitle, c.tabNote);
+
+  const homeBlocks = (CONTENT.home && CONTENT.home.blocks) || [];
+  (c.blocks || []).forEach((b, i) => {
+    if (b && b.use) b = homeBlocks.find(x => x.id === b.use);
+    if (!b) return;                       // a "use" that names no home section is skipped
+    const s = homeBlock(b, i === 0);
+    if (s) stream.appendChild(s);
   });
 }
 

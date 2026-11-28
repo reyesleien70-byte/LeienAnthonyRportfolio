@@ -71,11 +71,24 @@
    ================================================================ */
 
 
+/* ================================================================
+   FIND A TAB: search (Ctrl+F) for one of these words.
+     SITE SETTINGS       your name, email, profiles AND the menu words
+     HOME TAB            the home page
+     CASE STUDIES TAB    every case study
+     SOP TAB             the SOP page
+     CERTIFICATIONS TAB  the certificates
+     ABOUT ME TAB        the video introduction page
+     CONTACT ME TAB      the contact page
+     CONTACT BOX POPUP   the form that opens from a "Get my free audit" button
+   They sit in this file in the same order as the menu.
+   ================================================================ */
+
 const CONTENT = {
 
 
 /* ================================================================
-   1. YOU — the header and the footer of both pages
+   SITE SETTINGS: your name, email, profiles, AND the menu words (nav)
    ================================================================ */
 
 site: {
@@ -101,12 +114,14 @@ nav: {
   cases: "Case studies",
   sop: "SOP",
   certs: "Certifications",
+  about: "About me",
   contact: "Contact me"
 },
 
 
+
 /* ================================================================
-   2. HOME PAGE
+   HOME TAB
    ================================================================ */
 
 home: {
@@ -341,8 +356,9 @@ home: {
 },
 
 
+
 /* ================================================================
-   3. CASE STUDIES PAGE
+   CASE STUDIES TAB
 
    One entry in "items" IS one card AND the panel it opens.
    Add a seventh by copying a whole { … } block.
@@ -6978,8 +6994,62 @@ SO we get more orders at a bigger order value, AND we give away less margin to g
 },
 
 
+
 /* ================================================================
-   3b. CERTIFICATIONS PAGE
+   SOP TAB: how I run a brand's email marketing.
+       picture   the infographic. A click opens it full size in a new tab.
+       pdf       the same infographic as a PDF, for the download button.
+       steps     the same words as the picture, as text, SO it reads on a phone too.
+   ================================================================ */
+
+sop: {
+
+  tabTitle: "SOP · Leien",
+  tabNote: "How I run a brand's email marketing, in 6 steps.",
+
+  eyebrow: "SOP",
+  heading: "How I run a brand's email marketing.",
+  lede: "The more data we have, the more patterns we can see, then the more we can optimize the strategy. And that means continuous improvement.",
+
+  photo: "assets/sop-infographic.webp",
+  photoAlt: "The SOP infographic: How I run a brand's email marketing. 01 Know the brand, 02 Set up deliverability, 03 Set up ALL flows the brand needs, 04 Plan the campaign strategy, 05 Test, read data, revise then do better then repeat, 06 Continuous improvement, with an arrow from 06 back to 05",
+  zoomNote: "Please ZOOM in, or click the picture to open it full size.",
+  pdf: "assets/sop-how-i-run-email-marketing.pdf",
+  pdfLabel: "Download the PDF",
+  stepsHeading: "The 6 steps, as text",
+
+  steps: [
+    { n: "01", title: "Know the brand", bullets: [
+      "Who the competitors are, brand identity, brand design (fonts, color) and brand voice.",
+      "Brand's market customers: what are they trying to get or become by buying the product?",
+      "So we can angle the email marketing strategy to fit the brand perfectly." ] },
+    { n: "02", title: "Set up deliverability", bullets: [
+      "IF new THEN we need to set and/then warm it up first. IF low score THEN we need to fix it first.",
+      "We must set up SPF, DKIM and DMARC and follow guidelines inbox providers set. List must be clean.",
+      "SO ALL messages land in inbox." ] },
+    { n: "03", title: "Set up ALL flows the brand needs", sub: "Essentials and Custom flows.", bullets: [
+      "So every process will get its own work done and so we can get the data we need to build the strategy.",
+      "Once we got the data, we begin adding more and improving the flows for more optimized sales, retention and margin." ] },
+    { n: "04", title: "Plan the campaign strategy", bullets: [
+      "Market research + hypothesis first.",
+      "Then we learn from the data once we have it.",
+      "We keep testing new methods until we find the most optimal strategy for sales, repeat purchase and margin." ] },
+    { n: "05", title: "Test, read data, revise then do better then repeat.", bullets: [
+      "Learn what the data says.",
+      "The more customers we have, the more data we can read to see what type of email customers react the best at.",
+      "Then we use that to keep improving it until it's maximized." ], note: "Then we repeat it over and over again." },
+    { n: "06", title: "Continuous improvement", bullets: [
+      "Trends change, customers' likings change, so we need to adapt continuously.",
+      "We compare each message to its past results: is it reaching the inbox? How did it perform last year in this exact season?",
+      "We always log the time and date, so the longer we run the system, the less frequent we encounter new problems.",
+      "All Strategy that we built will go to step 5 again and stay there until a change happens again. SO this loop will continue forever. That means continuous improvement and adaptation for the brand." ] }
+  ]
+},
+
+
+
+/* ================================================================
+   CERTIFICATIONS TAB
 
    One entry in "items" IS one certificate card. Add another by
    copying a whole { … } block.
@@ -7049,61 +7119,53 @@ certs: {
 },
 
 
+
 /* ================================================================
-   3b2. SOP PAGE: the "SOP" tab. How I run a brand's email marketing.
-       picture   the infographic. A click opens it full size in a new tab.
-       pdf       the same infographic as a PDF, for the download button.
-       steps     the same words as the picture, as text, SO it reads on a phone too.
+   ABOUT ME TAB
+
+   Sections, top to bottom, drawn the same way as the home page.
+   { use: "automate" } shows the home page section with that id,
+   SO "What I specialize in" is written ONCE (in the HOME TAB part
+   above) AND appears on both pages. Change it there.
    ================================================================ */
 
-sop: {
+about: {
 
-  tabTitle: "SOP · Leien",
-  tabNote: "How I run a brand's email marketing, in 6 steps.",
+  tabTitle: "About me · Leien",
+  tabNote: "A short video introduction and what I specialize in.",
 
-  eyebrow: "SOP",
-  heading: "How I run a brand's email marketing.",
-  lede: "The more data we have, the more patterns we can see, then the more we can optimize the strategy. And that means continuous improvement.",
+  blocks: [
 
-  photo: "assets/sop-infographic.webp",
-  photoAlt: "The SOP infographic: How I run a brand's email marketing. 01 Know the brand, 02 Set up deliverability, 03 Set up ALL flows the brand needs, 04 Plan the campaign strategy, 05 Test, read data, revise then do better then repeat, 06 Continuous improvement, with an arrow from 06 back to 05",
-  zoomNote: "Please ZOOM in, or click the picture to open it full size.",
-  pdf: "assets/sop-how-i-run-email-marketing.pdf",
-  pdfLabel: "Download the PDF",
-  stepsHeading: "The 6 steps, as text",
+    {
+      type: "text",
+      id: "intro",
+      eyebrow: "About me",
+      heading: "Hi, I'm Leien. Here's a short video introduction.",
+      video: "assets/intro-video-leien.mp4",
+      poster: "assets/intro-video-poster.jpg",       /* the still shown before the video plays. The first second of the video is blank. */
+      videoTitle: "Video introduction of Leien Anthony R.",
 
-  steps: [
-    { n: "01", title: "Know the brand", bullets: [
-      "Who the competitors are, brand identity, brand design (fonts, color) and brand voice.",
-      "Brand's market customers: what are they trying to get or become by buying the product?",
-      "So we can angle the email marketing strategy to fit the brand perfectly." ] },
-    { n: "02", title: "Set up deliverability", bullets: [
-      "IF new THEN we need to set and/then warm it up first. IF low score THEN we need to fix it first.",
-      "We must set up SPF, DKIM and DMARC and follow guidelines inbox providers set. List must be clean.",
-      "SO ALL messages land in inbox." ] },
-    { n: "03", title: "Set up ALL flows the brand needs", sub: "Essentials and Custom flows.", bullets: [
-      "So every process will get its own work done and so we can get the data we need to build the strategy.",
-      "Once we got the data, we begin adding more and improving the flows for more optimized sales, retention and margin." ] },
-    { n: "04", title: "Plan the campaign strategy", bullets: [
-      "Market research + hypothesis first.",
-      "Then we learn from the data once we have it.",
-      "We keep testing new methods until we find the most optimal strategy for sales, repeat purchase and margin." ] },
-    { n: "05", title: "Test, read data, revise then do better then repeat.", bullets: [
-      "Learn what the data says.",
-      "The more customers we have, the more data we can read to see what type of email customers react the best at.",
-      "Then we use that to keep improving it until it's maximized." ], note: "Then we repeat it over and over again." },
-    { n: "06", title: "Continuous improvement", bullets: [
-      "Trends change, customers' likings change, so we need to adapt continuously.",
-      "We compare each message to its past results: is it reaching the inbox? How did it perform last year in this exact season?",
-      "We always log the time and date, so the longer we run the system, the less frequent we encounter new problems.",
-      "All Strategy that we built will go to step 5 again and stay there until a change happens again. SO this loop will continue forever. That means continuous improvement and adaptation for the brand." ] }
+      /* the two buttons under the video. Quiet on purpose: one filled, one outline. */
+      buttons: [
+        { label: "Get a free audit", url: "contact.html", primary: true },
+        { label: "See my builds", url: "case-studies.html" }
+      ]
+    },
+
+    /* the same "What I specialize in" section as the home page */
+    { use: "automate" },
+
+    /* the same free audit box as the home page. Its button opens the contact box. */
+    { use: "offer" }
+
   ]
 },
 
 
+
 /* ================================================================
-   3c. CONTACT PAGE — the "Contact me" tab.
-       The "Get my free audit" buttons on the home page open the contact box (part 4).
+   CONTACT ME TAB
+       The "Get my free audit" buttons on the home page open the contact box (see CONTACT BOX POPUP).
        "email: true" prints the address from site.email.
        profile: "linkedin" prints site.linkedin. WHILE it is "" the line is not shown.
    ================================================================ */
@@ -7127,8 +7189,9 @@ contactPage: {
 },
 
 
+
 /* ================================================================
-   4. THE CONTACT BOX — opens WHEN a "Get my free audit" button is clicked
+   CONTACT BOX POPUP: opens WHEN a "Get my free audit" button is clicked
       (the form on the Contact page uses the same words)
 
       It never sends anything by itself. It opens the visitor's own

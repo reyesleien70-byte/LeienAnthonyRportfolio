@@ -1621,8 +1621,13 @@ h1 + .lede,h2 + .lede{margin-top:clamp(12px,1.6vw,18px)}
   :root{ --nav-h:76px; }
 }
 @media (max-width:400px){
-  .nav__link{padding:0 6px;font-size:12.5px}
-  .nav__link[aria-current="page"]::after{left:6px;right:6px}
+  .nav__link{padding:0 5px;font-size:12.5px}
+  .nav__link[aria-current="page"]::after{left:5px;right:5px}
+}
+/* six tabs (About me added): a narrow phone tightens the row once more SO all five in row two fit */
+@media (max-width:370px){
+  .nav__link{padding:0 3px;font-size:12px}
+  .nav__link[aria-current="page"]::after{left:3px;right:3px}
 }
 /* the "Contact me" button on a phone: a little tighter, AND its fill stops at the page margin */
 @media (max-width:719px){
