@@ -1061,7 +1061,7 @@ function homeBlock(b, isFirst){
       const pic = make("span", "pick__media");
       const thumb = item.thumbnail || item.photo;
       /* no picture -> the same small drawn flow the case's own card shows */
-      pic.appendChild(thumb ? photoNode(thumb, item.thumbnailAlt || "", "pick__shot") : caseArt(CONTENT.cases.items.indexOf(item)));
+      pic.appendChild(thumb ? photoNode(thumb, item.thumbnailAlt || "", "pick__shot") : (copyPeek(item) || caseArt(CONTENT.cases.items.indexOf(item))));
       if (item.video) pic.appendChild(videoBadge());
       a.appendChild(pic);
       const body = make("span", "pick__body");
@@ -1176,13 +1176,13 @@ function toolIcon(icon){
 
 /* ------------------------------------------------------------
    CASE STUDIES — cards, filter tabs, a sort control.
-   Each case in content.js has a type (flow | campaign | email-design | copywrite)
+   Each case in content.js has a type (flow | campaign | email-design | copy)
    AND a date. The tabs AND the sort are built from those.
    A tab with no case in it is not shown. It comes back by itself
    the day a case of that type is published.
    ------------------------------------------------------------ */
-const TAB_KEYS  = ["all", "flows", "campaigns", "email-designs", "copywrites"];
-const TAB_TYPE  = { "all": null, "flows": "flow", "campaigns": "campaign", "email-designs": "email-design", "copywrites": "copywrite" };
+const TAB_KEYS  = ["all", "flows", "campaigns", "email-designs", "copies"];
+const TAB_TYPE  = { "all": null, "flows": "flow", "campaigns": "campaign", "email-designs": "email-design", "copies": "copy" };
 const SORT_KEYS = ["featured", "az", "za", "latest", "oldest"];
 const SORT_FIRST = "featured";                // how the page opens, AND what a missing OR broken link falls back to
 const MONTHS    = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -1191,10 +1191,10 @@ const MONTHS    = ["January", "February", "March", "April", "May", "June", "July
 const FILTER_LABELS = Object.assign({
   tabs: "Case study type",
   sort: "Sort",
-  "all": "All", "flows": "Flows", "campaigns": "Campaigns", "email-designs": "Email designs", "copywrites": "Copywrites",
+  "all": "All", "flows": "Flows", "campaigns": "Campaigns", "email-designs": "Email designs", "copies": "Copies",
   featured: "Featured", az: "A–Z", za: "Z–A", latest: "Latest to oldest", oldest: "Oldest to latest",
   featuredStatus: "featured first",
-  "flow": "Flow", "campaign": "Campaign", "email-design": "Email design", "copywrite": "Copywrite",
+  "flow": "Flow", "campaign": "Campaign", "email-design": "Email design", "copy": "Copy",
   none: "No case studies yet."
 }, (CONTENT.cases && CONTENT.cases.filters) || {});
 
@@ -1255,7 +1255,7 @@ function renderCases(){
     /* no thumbnail -> a small drawn flow stands in */
     const media = make("div", "case-card__media");
     const thumb = item.thumbnail || item.photo;
-    media.appendChild(thumb ? photoNode(thumb, item.thumbnailAlt || "", "case-card__shot") : caseArt(i));
+    media.appendChild(thumb ? photoNode(thumb, item.thumbnailAlt || "", "case-card__shot") : (copyPeek(item) || caseArt(i)));
     if (item.video) media.appendChild(videoBadge());
     card.appendChild(media);
 
@@ -1294,7 +1294,7 @@ function renderCases(){
 /* ------------------------------------------------------------
    The tabs AND the sort. Everything is visible at once,
    nothing is hidden in a menu. The state lives in the address:
-     ?type=all|flows|campaigns|email-designs|copywrites&sort=featured|az|za|latest|oldest
+     ?type=all|flows|campaigns|email-designs|copies&sort=featured|az|za|latest|oldest
    A missing OR broken value falls back to All, Featured.
    ------------------------------------------------------------ */
 function initCaseFilter(entries, list, head){
@@ -1552,6 +1552,48 @@ function docFolder(text, ci, pi, previous){
     more.appendChild(sum);
     older.forEach(o => more.appendChild(fileButton(o.f.text, o.f.name, ci + ":" + pi + ":" + o.fi)));
     box.appendChild(more);
+  }
+  return box;
+}
+
+/* A copy case with no photo shows a sneak peek of the copy itself:
+   its subject, its preview AND the first lines of its content, like an
+   email opened in an inbox. The words come from the case's own story. */
+function copyPeek(item){
+  if (!item || item.type !== "copy") return null;
+  const story = item.story || [];
+  const find = name => story.findIndex(p => p.heading && p.heading.replace(/:$/, "").trim().toLowerCase() === name);
+  const at = k => (k >= 0 && story[k] && story[k].text) || "";
+  const subject = at(find("subject"));
+  const preview = at(find("preview"));
+  const c = find("content");
+  const lines = [];
+  if (c >= 0){
+    for (let k = c; k < story.length && lines.length < 5; k++){
+      if (k > c && story[k].heading) break;          // stop at the next section
+      if (story[k].text) lines.push(story[k].text);
+    }
+  }
+  if (!subject && !lines.length) return null;
+
+  const box = make("div", "copy-peek");
+  box.setAttribute("aria-hidden", "true");           // the card's own title says what it is
+  if (subject){
+    const row = make("p", "copy-peek__row");
+    row.appendChild(make("span", "copy-peek__k", "Subject"));
+    row.appendChild(make("span", "copy-peek__subject", subject));
+    box.appendChild(row);
+  }
+  if (preview){
+    const row = make("p", "copy-peek__row");
+    row.appendChild(make("span", "copy-peek__k", "Preview"));
+    row.appendChild(make("span", "copy-peek__preview", preview));
+    box.appendChild(row);
+  }
+  if (lines.length){
+    const body = make("div", "copy-peek__body");
+    lines.forEach(t => body.appendChild(make("p", null, t)));
+    box.appendChild(body);
   }
   return box;
 }
